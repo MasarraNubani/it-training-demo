@@ -177,6 +177,86 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
+
+    @media (max-width: 40rem) {
+      .table-wrapper {
+        border: 0;
+        background: transparent;
+      }
+
+      #requests-table {
+        display: block;
+        min-width: 0;
+      }
+
+      #requests-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      #requests-table tbody {
+        display: grid;
+        gap: .75rem;
+      }
+
+      #requests-table tbody tr:not([hidden]) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .75rem;
+        padding: .85rem;
+        border: 1px solid #e1cbe1;
+        border-radius: .5rem;
+        background: white;
+      }
+
+      #requests-table tbody tr[hidden] {
+        display: none;
+      }
+
+      #requests-table td {
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        overflow-wrap: anywhere;
+      }
+
+      #requests-table td:nth-child(1),
+      #requests-table td:nth-child(2) {
+        grid-column: 1 / -1;
+      }
+
+      #requests-table td:nth-child(2) {
+        max-width: none;
+        font-weight: 700;
+      }
+
+      #requests-table td::before {
+        display: block;
+        margin-bottom: .2rem;
+        color: #6b536a;
+        font-size: .8rem;
+        font-weight: 600;
+      }
+
+      #requests-table td:nth-child(1)::before { content: "Request ID"; }
+      #requests-table td:nth-child(3)::before { content: "Category"; }
+      #requests-table td:nth-child(4)::before { content: "Priority"; }
+      #requests-table td:nth-child(5)::before { content: "Status"; }
+
+      #requests-table .status-menu,
+      #requests-table .delete-button {
+        width: 100%;
+        min-width: 0;
+      }
+
+      #requests-table td:last-child {
+        align-self: end;
+      }
+    }
   </style>
 </head>
 <body>
